@@ -1,0 +1,67 @@
+[package]
+name = "neotales-notification-sinks"
+description = "Multi-sink notification and alerting router for Rust (Webhook, Slack, Discord, Teams, Gotify, ntfy, SMS, Email)"
+version = "0.0.0-alpha.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+authors = ["x0craft"]
+repository = "https://github.com/neotales/rs-notification-sinks"
+readme = "README.md"
+keywords = ["notifications", "alerts", "webhook", "slack", "ntfy"]
+categories = ["asynchronous", "web-programming"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["webhook", "slack", "discord", "teams", "gotify", "ntfy", "sms"]
+http = ["dep:reqwest", "dep:url", "dep:http", "dep:neotales-resilience-http"]
+webhook = ["http", "dep:hmac", "dep:sha2", "dep:hex"]
+slack = ["http"]
+discord = ["http"]
+teams = ["http"]
+gotify = ["http"]
+ntfy = ["http", "dep:base64"]
+sms = ["http", "dep:base64"]
+email = ["dep:lettre"]
+all-sinks = ["webhook", "slack", "discord", "teams", "gotify", "ntfy", "sms", "email"]
+
+[dependencies]
+async-trait = "0.1"
+base64 = { version = "0.22", optional = true }
+getrandom = "0.4"
+hex = { version = "0.4", optional = true }
+hmac = { version = "0.12", optional = true }
+http = { version = "1", optional = true }
+lettre = { version = "=0.11.23", optional = true, default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls"] }
+neotales-resilience-http = { version = "0.0.0-alpha.2", optional = true }
+neotales-retry = "0.0.0-alpha.2"
+reqwest = { version = "0.12", optional = true, default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = { version = "0.10", optional = true }
+thiserror = "2"
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1.47", features = ["rt", "sync", "time"] }
+tracing = "0.1"
+url = { version = "2.5.9", optional = true }
+zeroize = { version = "1.9.2", features = ["derive"] }
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+tokio = { version = "1.47", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.rustdoc]
+broken_intra_doc_links = "warn"
+private_intra_doc_links = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
