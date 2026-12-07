@@ -6,7 +6,7 @@ Multi-sink notification and alerting router for Rust with severity filtering, bu
 
 By [x0craft](https://github.com/x0craft).
 
-<!-- badges added after 0.0.0-alpha.0 publish -->
+[![crates.io](https://img.shields.io/crates/v/neotales-notification-sinks.svg)](https://crates.io/crates/neotales-notification-sinks) [![docs.rs](https://docs.rs/neotales-notification-sinks/badge.svg)](https://docs.rs/neotales-notification-sinks) [![CI](https://github.com/neotales/rs-notification-sinks/actions/workflows/ci.yml/badge.svg)](https://github.com/neotales/rs-notification-sinks/actions/workflows/ci.yml)
 
 ## Install
 

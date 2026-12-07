@@ -1,7 +1,7 @@
 [package]
 name = "neotales-notification-sinks"
 description = "Multi-sink notification and alerting router for Rust (Webhook, Slack, Discord, Teams, Gotify, ntfy, SMS, Email)"
-version = "0.0.0-alpha.0"
+version = "0.0.0-alpha.1"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT"
